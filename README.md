@@ -1,5 +1,7 @@
 # M1132 OTG Print
 
+[![CI](https://github.com/pese-bit/M1132-Print/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pese-bit/M1132-Print/actions/workflows/ci.yml)
+
 Android-приложение для печати документов с телефона на **HP LaserJet Professional M1132 MFP** по USB-OTG.
 Приложение работает полностью офлайн: без интернета, аккаунтов и облачных сервисов.
 
@@ -93,10 +95,14 @@ bash tools/printjob-test/run.sh   # контракт жизненного цик
 bash tools/manager-test/run.sh    # менеджер заданий и сервис
 bash tools/import-test/run.sh     # импорт и ограничения ресурсов
 python3 tools/check-doc-links.py  # локальные Markdown-ссылки
+python3 -B tools/test-check-unsigned-apk.py
+python3 -B tools/test-ui-smoke.py
 ```
 
 `tools/host-test` и другие стенды работают на JVM и не требуют телефона или принтера.
 Для аппаратной проверки нужны HP M1132 и Android-устройство с USB OTG.
+В [GitHub Actions](docs/RELEASE.md#github-actions) также собираются debug и unsigned release,
+выполняются Lint и проверка интерфейса на эмуляторе API 34.
 
 ## Документация
 

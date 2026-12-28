@@ -37,12 +37,16 @@ bash tools/printjob-test/run.sh
 bash tools/manager-test/run.sh
 bash tools/import-test/run.sh
 python3 tools/check-doc-links.py
+python3 -B tools/test-check-unsigned-apk.py
+python3 -B tools/test-ui-smoke.py
 ./gradlew --no-daemon testDebugUnitTest
 ./gradlew --no-daemon assembleDebug
+./gradlew --no-daemon assembleRelease
 ./gradlew --no-daemon lintDebug
 git diff --check
 ```
 
+Порядок запуска [проверки интерфейса на эмуляторе](docs/RELEASE.md#github-actions).
 Если Android SDK/NDK или физическое устройство недоступны, укажите в PR, какие проверки не выполнялись,
 и не отмечайте их как успешные.
 

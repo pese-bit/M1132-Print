@@ -90,6 +90,9 @@
 |---|---|
 | [actions/checkout releases](https://github.com/actions/checkout/releases) | Проверка актуальных стабильных версий и immutable commit SHA для GitHub Actions checkout. CI pin: `v7.0.1`. |
 | [actions/setup-java releases](https://github.com/actions/setup-java/releases) | Проверка актуальных стабильных версий и immutable commit SHA для настройки JDK. CI pin: `v6.3.0`. |
+| [sdkmanager](https://developer.android.com/tools/sdkmanager) | Установка SDK, Build Tools и NDK в CI. |
+| [GitHub Actions artifacts](https://docs.github.com/en/actions/tutorials/store-and-share-data) | Передача debug APK на эмулятор, хранение отчётов Lint. |
+| [Android Emulator Runner](https://github.com/ReactiveCircus/android-emulator-runner/tree/v2.38.0) | Запуск Android 34 на GitHub-hosted Ubuntu с KVM. |
 
 ## Правило использования источников
 
