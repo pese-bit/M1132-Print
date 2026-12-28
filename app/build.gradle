@@ -1,0 +1,125 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+android {
+    namespace 'org.m1132print'
+    // Compose 1.11 still builds with compileSdk 36 (Compose 1.12+ requires 37 and AGP 9). targetSdk stays
+    // 34: compileSdk only changes what the code compiles against, not device behaviour.
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'org.m1132print'
+        minSdk 24
+        // 34 on purpose: 35 forces edge-to-edge insets, which this simple layout does not handle.
+        targetSdk 34
+        versionCode 10
+        versionName '1.1.0'
+        if (providers.gradleProperty('printServiceSmoke').isPresent()) {
+            testInstrumentationRunner 'org.m1132print.PrintServiceSmoke'
+        }
+
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        // The whole user interface is now Compose/Material 3; the Java engine is unchanged.
+        compose true
+    }
+
+    packaging {
+        jniLibs {
+            // foo2xqx is an executable, run via ProcessBuilder from nativeLibraryDir. That only works if the
+            // libraries are extracted to disk at install time, not mapped straight out of the APK.
+            useLegacyPackaging = true
+            // keep the binary exactly as the NDK linked it
+            keepDebugSymbols.add('**/libfoo2xqx.so')
+        }
+    }
+}
+
+if (providers.gradleProperty('m1132SigningRelease').isPresent() && project.hasProperty('skipNative')) {
+    throw new GradleException('skipNative is forbidden when building a release for signing')
+}
+
+// Cross-compile foo2xqx with the NDK before anything is packaged.
+// Pass -PskipNative if you put your own libfoo2xqx.so files into src/main/jniLibs/<abi>/.
+tasks.register('buildFoo2xqx', Exec) {
+    description = 'Cross-compiles foo2xqx into src/main/jniLibs/<abi>/libfoo2xqx.so (needs the Android NDK)'
+    onlyIf { !project.hasProperty('skipNative') }
+    workingDir rootProject.projectDir
+    commandLine 'bash', "${rootProject.projectDir}/native/build_foo2xqx.sh"
+    inputs.dir("${rootProject.projectDir}/native/src")
+    inputs.file("${rootProject.projectDir}/native/build_foo2xqx.sh")
+    outputs.dir("${projectDir}/src/main/jniLibs")
+}
+
+def licenseAssets = layout.buildDirectory.dir('generated/licenseAssets')
+def licenseFiles = ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'native/src/COPYING',
+                    'native/src/SOURCE.txt', 'licenses/Apache-2.0.txt', 'licenses/GPL-3.0.txt',
+                    'licenses/runtime.txt']
+        .collect { rootProject.file(it) }
+android.sourceSets.main.assets.srcDir(licenseAssets)
+tasks.register('syncLicenses', Sync) {
+    inputs.files(licenseFiles)
+    from(licenseFiles)
+    into(licenseAssets.map { it.dir('licenses') })
+}
+
+tasks.named('preBuild') {
+    dependsOn 'buildFoo2xqx', 'syncLicenses'
+    doFirst {
+        licenseFiles.each {
+            if (!it.isFile() || !it.length()) throw new GradleException("Missing license material: $it")
+        }
+    }
+}
+
+tasks.register('verifyRuntimeLicenses') {
+    doLast {
+        def reviewed = rootProject.file('licenses/runtime.txt').readLines('UTF-8').sort()
+        def actual = configurations.releaseRuntimeClasspath.resolvedConfiguration.resolvedArtifacts
+                .collect { it.moduleVersion.id.toString() }.unique().sort()
+        if (actual != reviewed) {
+            throw new GradleException("Review runtime licenses: added ${actual - reviewed}, removed ${reviewed - actual}")
+        }
+    }
+}
+tasks.configureEach {
+    if (name == 'preReleaseBuild') dependsOn 'verifyRuntimeLicenses'
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
+dependencies {
+    // Compose/Material 3 UI. Versions are pinned to the newest set that builds with AGP 8.13 and
+    // compileSdk 36; Compose 1.12+ requires compileSdk 37 and AGP 9.
+    def composeBom = platform('androidx.compose:compose-bom:2026.04.01')
+    implementation composeBom
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.activity:activity-compose:1.13.0'
+    implementation 'androidx.exifinterface:exifinterface:1.4.2'
+}

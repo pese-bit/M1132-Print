@@ -1,0 +1,38 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+.kotlin/
+
+# Generated native executables and host test output
+app/src/main/jniLibs/
+tools/host-test/out/
+
+# Build and release artifacts
+*.apk
+*.aab
+*.apks
+*.mapping.txt
+
+# Signing material and private credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+secrets.properties
+keystore.properties
+
+# Local diagnostics and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Local editor/desktop metadata and archive checksums of local build outputs
+.vscode/
+.directory
+*.zip.sha256

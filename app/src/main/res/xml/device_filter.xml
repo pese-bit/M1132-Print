@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- HP LaserJet Pro M1132 MFP: VID 0x03F0 = 1008, PID 0x042A = 1066. Android requires decimal here. -->
+    <usb-device
+        product-id="1066"
+        vendor-id="1008" />
+</resources>

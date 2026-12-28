@@ -1,0 +1,7 @@
+Vendored, unmodified, from https://github.com/OpenPrinting/foo2zjs
+commit 80499ed5bf6caa2963ad337e37cfda78a80aab1e
+
+foo2xqx.c, xqx.h      - XQX printer stream generator (HP LaserJet M1005/M1120/M1132s/P100x/...)
+jbig.c, jbig_ar.c/.h  - JBIG-KIT (Markus Kuhn), used for XQX plane compression
+xqxdecode.c           - stream dumper, used only by tools/host-test (not built for Android)
+COPYING               - upstream license text and notices; see each source header and THIRD_PARTY_NOTICES.md for applicable terms
