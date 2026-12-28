@@ -26,11 +26,29 @@ GPL-2.0-or-later выбрана по двум причинам:
 - upstream: https://github.com/OpenPrinting/foo2zjs
 - pinned commit: `80499ed5bf6caa2963ad337e37cfda78a80aab1e`
 - файлы: `foo2xqx.c`, `xqx.h`, `jbig.c`, `jbig.h`, `jbig_ar.c`, `jbig_ar.h`, `xqxdecode.c`.
-- файлы `.c` указывают GPL-2.0-or-later. В `jbig.h` есть copyright и указание GPL без версии, `xqx.h` и `jbig_ar.h` без самостоятельного лицензионного текста. Все семь файлов и `COPYING` побайтно совпали с архивом указанного коммита. До выпуска проверить применимость общих условий к заголовкам, в частности примечание об источнике констант в `xqx.h`.
+- файлы `.c` указывают GPL-2.0-or-later. В `jbig.h` есть copyright и указание GPL без версии, `xqx.h` и `jbig_ar.h` без самостоятельного лицензионного текста. Все семь файлов и `COPYING` побайтно совпали с архивом указанного коммита.
 - `xqxdecode.c` используется только в host tests и не собирается в Android APK.
 - `native/src/COPYING` сохранён из upstream; его notices нельзя удалять или переписывать.
 
 Карта сторонних компонентов и их notices: [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md). `native/src/SOURCE.txt` фиксирует upstream provenance. Не считать `COPYING` самостоятельным доказательством лицензии файлов, если их собственные заголовки говорят иное.
+
+### Основания для распространения заголовков в 1.1.0
+
+28 декабря 2026 года владелец проекта принял решение распространять APK под GPLv3
+на основании условий пакетов GPL-2.0-or-later. Исходные заголовки и уведомления сохранены.
+
+- [README OpenPrinting, раздел LICENSE](https://github.com/OpenPrinting/foo2zjs/blob/80499ed5bf6caa2963ad337e37cfda78a80aab1e/README)
+  разрешает GPL версии 2 или любой более поздней версии. В [Makefile](https://github.com/OpenPrinting/foo2zjs/blob/80499ed5bf6caa2963ad337e37cfda78a80aab1e/Makefile)
+  `xqx.h` входит в состав пакета и в зависимости `foo2xqx.o`. В `COPYING` он не указан среди исключений.
+  Комментарий Рика о возможном происхождении части констант из `zjrca.h` сохранён;
+  найти этот файл и независимо проверить более раннее происхождение констант не удалось.
+- `jbig.h` и `jbig_ar.h` сверены с `libjbig/` из [архива JBIG-KIT 2.1 Маркуса Куна](https://www.cl.cam.ac.uk/~mgk25/jbigkit/download/jbigkit-2.1.tar.gz)
+  (SHA-256 `de7106b6bfaf495d6865c7dd7ac6ca1381bd12e0d81405ea81e7f2167263d932`).
+  Разница ограничена добавленными строками комментариев с `$Id`. См. также
+  [условия автора JBIG-KIT](https://www.cl.cam.ac.uk/~mgk25/jbigkit/) и уведомления в `jbig.c` и `jbig_ar.c`.
+- Дополнительное подтверждение: [описание лицензий Debian foo2zjs 20200505dfsg0-3](https://metadata.ftp-master.debian.org/changelogs/main/f/foo2zjs/foo2zjs_20200505dfsg0-3_copyright)
+  указывает `GPL-2+` для `Files: *` без отдельного исключения для `xqx.h`, а также явно для
+  `jbig.c jbig.h jbig_ar.c jbig_ar.h`. Это классификация сопровождающих Debian.
 
 ## Аудит releaseRuntimeClasspath, 2026-12-28
 
