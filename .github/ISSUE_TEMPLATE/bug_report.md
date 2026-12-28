@@ -1,6 +1,6 @@
 ---
 name: Bug report
-a about: Report a reproducible defect
+about: Report a reproducible defect
 labels: bug
 ---
 
@@ -28,7 +28,7 @@ labels: bug
 
 ## Diagnostics
 
-Attach only a sanitized log. Remove passwords, tokens, private URI values, document contents and unnecessary serial numbers.
+Attach only a sanitized log. Remove passwords, tokens, private URI values, document contents and all serial numbers.
 
 ## Verification
 
